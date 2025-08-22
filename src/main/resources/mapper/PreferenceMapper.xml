@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="tw.esunbank.financial.repository.PreferenceMapper">
+	<insert id="insertLikeList" parameterType="tw.esunbank.financial.model.LikeList">
+        INSERT INTO `LikeList` (
+            `OrderQuantity`, `AccountUse`, `ProductNo`, `TotalFee`, `TotalAmount`
+        ) VALUES (
+            #{orderQuantity}, #{accountUse}, #{productNo}, #{totalFee}, #{totalAmount}
+        )
+    </insert>
+
+    <select id="findLikeListByAccountUse" resultType="tw.esunbank.financial.model.LikeList">
+        SELECT * FROM `LikeList`
+        WHERE `AccountUse` = #{accountUse}
+    </select>
+    
+    <select id="findProductByNo" resultType="tw.esunbank.financial.model.Product">
+        SELECT * FROM `Product`
+        WHERE `ProductNo` = #{productNo}
+    </select>
+
+    <select id="findUserByUserID" resultType="tw.esunbank.financial.model.User">
+        SELECT * FROM `User`
+        WHERE `UserID` = #{userID}
+    </select>
+
+    <select id="findAccountsByUserID" resultType="tw.esunbank.financial.model.Account">
+        SELECT * FROM `Account`
+        WHERE `UserID` = #{userID}
+    </select>
+    
+    <delete id="deleteLikeListBySN">
+        DELETE FROM `LikeList`
+        WHERE `SN` = #{sn}
+    </delete>
+
+    <update id="updateLikeList" parameterType="tw.esunbank.financial.model.LikeList">
+        UPDATE `LikeList`
+        <set>
+            <if test="orderQuantity != null"> `OrderQuantity` = #{orderQuantity}, </if>
+            <if test="accountUse != null"> `AccountUse` = #{accountUse}, </if>
+            <if test="productNo != null"> `ProductNo` = #{productNo}, </if>
+            <if test="totalFee != null"> `TotalFee` = #{totalFee}, </if>
+            <if test="totalAmount != null"> `TotalAmount` = #{totalAmount} </if>
+        </set>
+        WHERE `SN` = #{sn}
+    </update>
+    
+    <select id="findLikeListBySN" resultType="tw.esunbank.financial.model.LikeList">
+	    SELECT * FROM `LikeList`
+	    WHERE `SN` = #{sn}
+	</select>
+</mapper>
